@@ -1,0 +1,20 @@
+{% extends "layouts" ~ DIR ~ "default.twig" %}
+{% block title %}Plandalf{% endblock %}
+{% block content %}
+<h2>Plandalf</h2>
+<form class="split" action="{{ url('plandalf_settings') }}" method="post">
+<p><label for="host">Plandalf host</label>
+<input id="host" class="text" type="text" name="host" required value="{{ site.module_plandalf.host | fix(true) }}">
+<small>Deadline timers need your shop's own Plandalf host.</small></p>
+<p><label for="mode">Default mode</label>
+<select id="mode" name="mode">
+<option value="live"{{ "live" | selected(site.module_plandalf.mode) }}>Live</option>
+<option value="test"{{ "test" | selected(site.module_plandalf.mode) }}>Test</option>
+</select>
+<small>Mode: add your site's address in Plandalf under Settings &gt; Advanced &gt; Test domains and connect a Stripe test account; without both the checkout is live even when you choose Test.</small></p>
+<p><label for="every">Load on every page</label>
+<input id="every" name="every" type="checkbox" class="checkbox"{{ site.module_plandalf.every | checked }}></p>
+<p class="buttons"><button type="submit" class="yay">Update</button></p>
+<input type="hidden" name="hash" value="{{ authenticate() }}">
+</form>
+{% endblock %}
